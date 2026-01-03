@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering Chromatography</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .card {
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        #solvent-front {
+            transition: height 0.1s linear;
+        }
+        .component-spot {
+            transition: bottom 0.1s linear;
+        }
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .label-line {
+            stroke: #64748b;
+            stroke-width: 1;
+            stroke-dasharray: 2,2;
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed">
+
+    <!-- Hero Header -->
+    <header class="bg-indigo-700 text-white py-12 px-6 shadow-lg">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Chromatography</h1>
+            <p class="text-xl opacity-90">Exploring the science of separation</p>
+            
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 bg-indigo-800/50 p-6 rounded-xl border border-indigo-400/30">
+                <div>
+                    <h2 class="text-lg font-semibold flex items-center gap-2 mb-3">
+                        <i data-lucide="target" class="w-5 h-5"></i> Learning Objectives
+                    </h2>
+                    <ul class="space-y-2 text-sm opacity-90">
+                        <li class="flex gap-2"><span>•</span> Describe chromatography and its phases.</li>
+                        <li class="flex gap-2"><span>•</span> Explain the experimental process.</li>
+                        <li class="flex gap-2"><span>•</span> Calculate Retention Factor (Rf).</li>
+                        <li class="flex gap-2"><span>•</span> Identify real-world applications.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="text-lg font-semibold flex items-center gap-2 mb-3">
+                        <i data-lucide="key" class="w-5 h-5"></i> Keywords
+                    </h2>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-white/20 rounded text-xs">Mobile Phase</span>
+                        <span class="px-2 py-1 bg-white/20 rounded text-xs">Stationary Phase</span>
+                        <span class="px-2 py-1 bg-white/20 rounded text-xs">Retention Factor</span>
+                        <span class="px-2 py-1 bg-white/20 rounded text-xs">Formulation</span>
+                        <span class="px-2 py-1 bg-white/20 rounded text-xs">Capillary Action</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 py-12 space-y-16">
+
+        <!-- Simulation Section & Detailed Definition -->
+        <section class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-5 h-full">
+                <!-- Detailed Definition Column -->
+                <div class="lg:col-span-2 p-8 bg-slate-50 border-r border-slate-200">
+                    <h2 class="text-2xl font-bold text-indigo-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="info" class="text-indigo-600"></i> What is Chromatography?
+                    </h2>
+                    
+                    <div class="space-y-4 text-sm text-slate-600">
+                        <p>Chromatography is a technique used to separate mixtures usually <strong>colours</strong>.</p>
+                        
+                        <div class="flex gap-4 font-mono text-xs bg-indigo-100 p-2 rounded justify-center border border-indigo-200">
+                            <div><span class="font-bold text-indigo-700">Chrom-</span> = colour</div>
+                            <div><span class="font-bold text-indigo-700">-graphy</span> = pattern</div>
+                        </div>
+
+                        <p>There are different types of chromatography, but the simplest one is <strong>paper chromatography</strong>.</p>
+                        
+                        <p>It consists of two phases:</p>
+                        
+                        <div class="space-y-3">
+                            <div class="p-3 bg-white rounded-lg border border-indigo-100 shadow-sm">
+                                <span class="text-xs font-bold text-indigo-600 uppercase block mb-1">Stationary Phase</span>
+                                <p>The <strong>chromatography paper</strong> (it remains still).</p>
+                            </div>
+                            <div class="p-3 bg-white rounded-lg border border-indigo-100 shadow-sm">
+                                <span class="text-xs font-bold text-indigo-600 uppercase block mb-1">Mobile Phase</span>
+                                <p>The <strong>solvent</strong> which travels up the paper to separate the colour.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex flex-col gap-3">
+                        <button id="start-btn" onclick="startSimulation()" class="w-full bg-indigo-600 text-white font-bold py-3 rounded-xl hover:bg-indigo-700 transition flex items-center justify-center gap-2 shadow-md">
+                            <i data-lucide="play" class="w-4 h-4"></i> Start Experiment
+                        </button>
+                        <button id="reset-btn" onclick="resetSimulation()" class="w-full bg-slate-200 text-slate-700 font-bold py-3 rounded-xl hover:bg-slate-300 transition flex items-center justify-center gap-2">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Simulation Visual Column -->
+                <div class="lg:col-span-3 p-8 relative flex justify-center items-center min-h-[400px]">
+                    <svg viewBox="0 0 300 400" class="w-full h-full max-w-[350px]">
+                        <!-- Labels -->
+                        <g id="sim-labels">
+                            <text x="210" y="50" font-size="12" font-weight="bold" fill="#4338ca">Stationary Phase</text>
+                            <text x="210" y="65" font-size="10" fill="#64748b">(Paper)</text>
+                            <line x1="205" y1="55" x2="160" y2="100" class="label-line" stroke="#64748b" />
+
+                            <text x="10" y="320" font-size="12" font-weight="bold" fill="#4338ca">Mobile Phase</text>
+                            <text x="10" y="335" font-size="10" fill="#64748b">(Solvent Front)</text>
+                            <line x1="90" y1="325" x2="110" y2="350" class="label-line" stroke="#64748b" />
+                        </g>
+
+                        <!-- Beaker -->
+                        <path d="M80 50 L80 370 Q80 380 90 380 L210 380 Q220 380 220 370 L220 50" fill="none" stroke="#94a3b8" stroke-width="4"/>
+                        <rect x="82" y="350" width="136" height="28" fill="#bae6fd" opacity="0.6" />
+                        <rect x="110" y="30" width="80" height="340" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+                        <line x1="110" y1="330" x2="190" y2="330" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2" />
+                        <text x="195" y="334" font-size="8" fill="#94a3b8">Baseline (Pencil)</text>
+                        <rect id="solvent-rect" x="110" y="330" width="80" height="0" fill="#bae6fd" opacity="0.4" />
+                        
+                        <circle id="spot-blue" cx="150" cy="330" r="5" fill="#3b82f6" opacity="0" />
+                        <circle id="spot-yellow" cx="150" cy="330" r="5" fill="#eab308" opacity="0" />
+                        <circle id="original-spot" cx="150" cy="330" r="6" fill="#1e293b" />
+                    </svg>
+
+                    <div class="absolute top-4 right-4 bg-white/80 backdrop-blur p-3 rounded-lg border border-slate-200 text-[10px] space-y-1 font-mono shadow-sm">
+                        <div class="flex justify-between gap-4"><span>Solvent Front:</span> <span id="dist-solvent" class="font-bold">0.0cm</span></div>
+                        <div class="flex justify-between gap-4 text-blue-600"><span>Blue Spot:</span> <span id="dist-blue" class="font-bold">0.0cm</span></div>
+                        <div class="flex justify-between gap-4 text-yellow-600"><span>Yellow Spot:</span> <span id="dist-yellow" class="font-bold">0.0cm</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Method Section -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="p-8">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6">Required Practical: The Method</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <ol class="space-y-4 list-decimal list-inside text-slate-600">
+                        <li>Pour water into beaker (~1cm depth).</li>
+                        <li>Draw a <span class="font-bold">pencil</span> baseline 3cm from the bottom.</li>
+                        <li>Place a spot of color on the center of the baseline.</li>
+                        <li>Sit paper in beaker (baseline <span class="font-bold">above</span> water).</li>
+                        <li>Wait for capillary action to separate the colors.</li>
+                        <li>Dry the paper to obtain a <span class="font-bold">chromatogram</span>.</li>
+                    </ol>
+                    <div class="bg-indigo-50 p-6 rounded-xl space-y-6">
+                        <h3 class="font-bold text-indigo-900 flex items-center gap-2">
+                            <i data-lucide="help-circle"></i> Task 1: Practical Check
+                        </h3>
+                        <div class="space-y-4">
+                            <div>
+                                <p class="text-sm font-medium">1. Why use pencil for the baseline?</p>
+                                <button onclick="toggleAnswer('ans1')" class="text-xs text-indigo-600 hover:underline mt-1">Show Answer</button>
+                                <p id="ans1" class="hidden text-sm mt-2 text-slate-600 italic">Pencil lead is insoluble. Ink would dissolve and smudge, ruining the reliability of the result.</p>
+                            </div>
+                            <hr class="border-indigo-100">
+                            <div>
+                                <p class="text-sm font-medium">2. Why must the baseline be above water level?</p>
+                                <button onclick="toggleAnswer('ans2')" class="text-xs text-indigo-600 hover:underline mt-1">Show Answer</button>
+                                <p id="ans2" class="hidden text-sm mt-2 text-slate-600 italic">So the color does not dissolve directly into the water.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Retention Factor (Detailed Definition) -->
+        <section id="rf-section">
+            <h2 class="text-3xl font-bold text-indigo-900 mb-6 flex items-center gap-2">
+                <i data-lucide="ruler" class="text-indigo-600"></i> Understanding Retention Factor (Rf Value)
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Definition Content -->
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                        <p class="text-slate-700">During chromatography, the components in a mixture separate out because they have <strong>different solubility</strong> in the mobile and stationary phase.</p>
+                        <ul class="space-y-3">
+                            <li class="flex gap-3 text-sm">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-500 shrink-0"></i>
+                                <span><strong>Definition:</strong> Rf value is a measure of how soluble a component is in the mobile phase.</span>
+                            </li>
+                            <li class="flex gap-3 text-sm">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-500 shrink-0"></i>
+                                <span>It is the ratio of the distance travelled by the component to the distance travelled by the solvent front.</span>
+                            </li>
+                            <li class="flex gap-3 text-sm">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-500 shrink-0"></i>
+                                <span>Since it is a ratio, it has <strong>no unit</strong>.</span>
+                            </li>
+                            <li class="flex gap-3 text-sm">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-500 shrink-0"></i>
+                                <span>The <strong>maximum</strong> Rf value is 1.</span>
+                            </li>
+                        </ul>
+                        <div class="bg-indigo-900 text-white p-6 rounded-xl text-center">
+                            <p class="text-xs uppercase opacity-70 mb-2 tracking-widest">Formula</p>
+                            <div class="font-mono text-sm md:text-base leading-loose">
+                                Rf = <span class="border-b border-indigo-400">Distance travelled by component</span><br>
+                                Distance travelled by solvent front
+                            </div>
+                        </div>
+                        <p class="text-sm italic text-slate-500 p-4 border-l-4 border-indigo-200 bg-indigo-50">
+                            The higher the Rf value, the more soluble the component is in the mobile phase, but the less soluble it is in the stationary phase.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interactive Rf Calculator -->
+                <div class="bg-white p-8 rounded-3xl shadow-xl border border-indigo-100">
+                    <h3 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                        <i data-lucide="calculator" class="w-5 h-5 text-indigo-600"></i> Interactive Rf Calculator
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Distance by Component (cm)</label>
+                                <input type="number" id="calc-comp" value="6" step="0.1" min="0" max="10" oninput="runCalculator()" class="w-full text-2xl font-bold p-3 bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-indigo-500 outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Distance by Solvent (cm)</label>
+                                <input type="number" id="calc-solv" value="10" step="0.1" min="0.1" max="10" oninput="runCalculator()" class="w-full text-2xl font-bold p-3 bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-indigo-500 outline-none transition">
+                            </div>
+                            <div class="pt-4">
+                                <div class="bg-indigo-600 text-white p-4 rounded-xl shadow-lg">
+                                    <p class="text-[10px] uppercase opacity-80 mb-1">Resulting Rf Value</p>
+                                    <p id="calc-result" class="text-4xl font-black">0.60</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mini Ruler Visualizer -->
+                        <div class="flex justify-center">
+                            <svg viewBox="0 0 100 220" class="h-64">
+                                <rect x="30" y="10" width="40" height="200" fill="#f8fafc" stroke="#e2e8f0" />
+                                <!-- Ruler ticks -->
+                                ${Array.from({length: 11}).map((_, i) => `
+                                    <line x1="70" y1="${210 - i*20}" x2="${i%5===0?78:74}" y2="${210 - i*20}" stroke="#94a3b8" />
+                                    <text x="82" y="${210 - i*20 + 3}" font-size="6" fill="#94a3b8">${i}</text>
+                                `).join('')}
+                                
+                                <line x1="30" y1="210" x2="70" y2="210" stroke="#475569" stroke-width="2" />
+                                <rect id="calc-bar-solv" x="30" y="10" width="40" height="200" fill="#bae6fd" opacity="0.4" />
+                                <circle id="calc-dot" cx="50" cy="90" r="4" fill="#6366f1" />
+                                <text x="50" y="218" font-size="6" text-anchor="middle" fill="#94a3b8">Baseline</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Task 2: The Crime Scene -->
+        <section class="bg-slate-900 text-white rounded-3xl p-8 shadow-2xl">
+            <h2 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                <i data-lucide="dna" class="text-rose-500"></i> Task 2: The Crime Scene Investigation
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="space-y-6">
+                    <p class="text-slate-300 italic">A blood splatter found at a crime scene was investigated. Samples from three suspects were analyzed.</p>
+                    
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 space-y-6">
+                        <h4 class="font-bold text-indigo-400 border-b border-slate-700 pb-2">Analysis Worksheet</h4>
+                        
+                        <!-- Question 1 -->
+                        <div class="space-y-3">
+                            <p class="text-sm">1. For the blood splatter, which spot from the baseline has the highest Rf value?</p>
+                            <div class="flex gap-2">
+                                <button onclick="selectT3Q1('top')" id="btn-t3-top" class="t3-q1-btn px-4 py-2 bg-slate-700 rounded-lg text-xs hover:bg-slate-600 transition">The Top Spot</button>
+                                <button onclick="selectT3Q1('bottom')" id="btn-t3-bottom" class="t3-q1-btn px-4 py-2 bg-slate-700 rounded-lg text-xs hover:bg-slate-600 transition">The Bottom Spot</button>
+                            </div>
+                            <div id="feedback-t3-q1" class="hidden text-xs p-2 rounded-lg"></div>
+                        </div>
+
+                        <!-- Question 2 -->
+                        <div class="space-y-3">
+                            <p class="text-sm">2. Calculate Rf: 2nd spot distance = 4cm, Solvent front = 16cm.</p>
+                            <div class="flex gap-2 items-center">
+                                <input type="number" id="input-t3-rf" placeholder="Rf value..." step="0.01" class="bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-500 w-32">
+                                <button onclick="checkT3Q2()" class="px-4 py-2 bg-indigo-600 rounded-lg text-xs font-bold hover:bg-indigo-500 transition">Check</button>
+                            </div>
+                            <div id="feedback-t3-q2" class="hidden text-xs p-2 rounded-lg"></div>
+                        </div>
+
+                        <!-- Question 3 -->
+                        <div class="space-y-3">
+                            <p class="text-sm">3. Which person committed the crime?</p>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="selectT3Q3('A')" id="btn-t3-a" class="t3-q3-btn px-4 py-2 bg-slate-700 rounded-lg text-xs hover:bg-slate-600 transition">Suspect A</button>
+                                <button onclick="selectT3Q3('B')" id="btn-t3-b" class="t3-q3-btn px-4 py-2 bg-slate-700 rounded-lg text-xs hover:bg-slate-600 transition">Suspect B</button>
+                                <button onclick="selectT3Q3('C')" id="btn-t3-c" class="t3-q3-btn px-4 py-2 bg-slate-700 rounded-lg text-xs hover:bg-slate-600 transition">Suspect C</button>
+                            </div>
+                            <div id="feedback-t3-q3" class="hidden text-xs p-2 rounded-lg"></div>
+                        </div>
+
+                        <!-- Question 4 -->
+                        <div class="space-y-3">
+                            <p class="text-sm">4. Give a reason for your choice of the person who committed the crime.</p>
+                            <div class="flex flex-col gap-2">
+                                <textarea id="input-t3-reason" placeholder="Type your reason here..." class="bg-slate-900 border border-slate-600 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-500 w-full h-20 transition"></textarea>
+                                <button onclick="checkT3Q4()" class="px-4 py-2 bg-indigo-600 rounded-lg text-xs font-bold hover:bg-indigo-500 transition self-start">Submit Reason</button>
+                            </div>
+                            <div id="feedback-t3-q4" class="hidden text-xs p-2 rounded-lg"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Comparative Chromatogram -->
+                <div class="bg-white p-6 rounded-xl border-b-8 border-slate-500">
+                    <div class="flex items-end justify-around h-72">
+                        <!-- Splatter -->
+                        <div class="flex flex-col items-center gap-2">
+                            <div class="w-10 h-56 bg-slate-50 border border-slate-200 relative">
+                                <div class="absolute bottom-28 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-rose-500 opacity-80"></div>
+                                <div class="absolute bottom-44 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-purple-500 opacity-80"></div>
+                                <div class="absolute bottom-0 w-full h-1 bg-slate-400"></div>
+                            </div>
+                            <span class="text-[9px] text-slate-900 font-bold">SPLATTER</span>
+                        </div>
+                        <!-- A -->
+                        <div class="flex flex-col items-center gap-2">
+                            <div class="w-10 h-56 bg-slate-50 border border-slate-200 relative">
+                                <div class="absolute bottom-12 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-blue-500 opacity-80"></div>
+                                <div class="absolute bottom-30 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-green-500 opacity-80"></div>
+                                <div class="absolute bottom-0 w-full h-1 bg-slate-400"></div>
+                            </div>
+                            <span class="text-[9px] text-slate-900 font-bold">SUSPECT A</span>
+                        </div>
+                        <!-- B (Match) -->
+                        <div class="flex flex-col items-center gap-2">
+                            <div class="w-10 h-56 bg-slate-50 border border-slate-200 relative rounded">
+                                <div id="match-marker" class="hidden absolute -inset-1 border-4 border-rose-500/40 rounded animate-pulse"></div>
+                                <div class="absolute bottom-28 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-rose-500 opacity-80"></div>
+                                <div class="absolute bottom-44 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-purple-500 opacity-80"></div>
+                                <div class="absolute bottom-0 w-full h-1 bg-slate-400"></div>
+                            </div>
+                            <span class="text-[9px] text-slate-900 font-bold">SUSPECT B</span>
+                        </div>
+                        <!-- C -->
+                        <div class="flex flex-col items-center gap-2">
+                            <div class="w-10 h-56 bg-slate-50 border border-slate-200 relative">
+                                <div class="absolute bottom-18 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-yellow-500 opacity-80"></div>
+                                <div class="absolute bottom-48 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-orange-500 opacity-80"></div>
+                                <div class="absolute bottom-0 w-full h-1 bg-slate-400"></div>
+                            </div>
+                            <span class="text-[9px] text-slate-900 font-bold">SUSPECT C</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-500 py-12 text-center text-sm border-t border-slate-800">
+        <p>&copy; 2024 Chromatography Learning Module | Designed for aya-education.co.uk</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // 1. CHROMA SIMULATION LOGIC
+        let simInterval = null;
+        let progress = 0; 
+        const MAX_FRONT = 250; 
+        const RF_BLUE = 0.8;
+        const RF_YELLOW = 0.5;
+
+        function startSimulation() {
+            if (simInterval) return;
+            document.getElementById('start-btn').disabled = true;
+            document.getElementById('start-btn').classList.add('opacity-50');
+            
+            document.getElementById('spot-blue').style.opacity = '0.7';
+            document.getElementById('spot-yellow').style.opacity = '0.7';
+            document.getElementById('original-spot').style.opacity = '0.3';
+
+            simInterval = setInterval(() => {
+                progress += 0.5;
+                if (progress > 100) {
+                    clearInterval(simInterval);
+                    simInterval = null;
+                    return;
+                }
+                updateSimUI();
+            }, 50);
+        }
+
+        function updateSimUI() {
+            const solventDist = (progress / 100) * MAX_FRONT;
+            const blueDist = solventDist * RF_BLUE;
+            const yellowDist = solventDist * RF_YELLOW;
+
+            const rect = document.getElementById('solvent-rect');
+            rect.setAttribute('y', 330 - solventDist);
+            rect.setAttribute('height', solventDist);
+
+            document.getElementById('spot-blue').setAttribute('cy', 330 - blueDist);
+            document.getElementById('spot-yellow').setAttribute('cy', 330 - yellowDist);
+
+            document.getElementById('dist-solvent').innerText = (solventDist/25).toFixed(1) + "cm";
+            document.getElementById('dist-blue').innerText = (blueDist/25).toFixed(1) + "cm";
+            document.getElementById('dist-yellow').innerText = (yellowDist/25).toFixed(1) + "cm";
+        }
+
+        function resetSimulation() {
+            clearInterval(simInterval);
+            simInterval = null;
+            progress = 0;
+            document.getElementById('start-btn').disabled = false;
+            document.getElementById('start-btn').classList.remove('opacity-50');
+            
+            const rect = document.getElementById('solvent-rect');
+            rect.setAttribute('y', 330);
+            rect.setAttribute('height', 0);
+
+            document.getElementById('spot-blue').setAttribute('cy', 330);
+            document.getElementById('spot-yellow').setAttribute('cy', 330);
+            document.getElementById('spot-blue').style.opacity = '0';
+            document.getElementById('spot-yellow').style.opacity = '0';
+            document.getElementById('original-spot').style.opacity = '1';
+
+            document.getElementById('dist-solvent').innerText = "0.0cm";
+            document.getElementById('dist-blue').innerText = "0.0cm";
+            document.getElementById('dist-yellow').innerText = "0.0cm";
+        }
+
+        // 2. INTERACTIVE Rf CALCULATOR LOGIC
+        function runCalculator() {
+            const comp = parseFloat(document.getElementById('calc-comp').value) || 0;
+            const solv = parseFloat(document.getElementById('calc-solv').value) || 1;
+            
+            const rf = (comp / solv).toFixed(2);
+            document.getElementById('calc-result').innerText = rf;
+
+            const displaySolv = Math.min(solv, 10);
+            const displayComp = Math.min(comp, displaySolv);
+
+            const bar = document.getElementById('calc-bar-solv');
+            const dot = document.getElementById('calc-dot');
+
+            const solventHeight = displaySolv * 20; 
+            const compY = 210 - (displayComp * 20);
+
+            bar.setAttribute('height', solventHeight);
+            bar.setAttribute('y', 210 - solventHeight);
+            dot.setAttribute('cy', compY);
+        }
+
+        // 3. TASK INTERACTIVE LOGIC
+        function selectT3Q1(choice) {
+            const feedback = document.getElementById('feedback-t3-q1');
+            const btns = document.querySelectorAll('.t3-q1-btn');
+            btns.forEach(b => b.classList.replace('bg-indigo-600', 'bg-slate-700'));
+            
+            feedback.classList.remove('hidden');
+            if (choice === 'top') {
+                document.getElementById('btn-t3-top').classList.replace('bg-slate-700', 'bg-indigo-600');
+                feedback.innerHTML = "<strong>Correct!</strong> The top spot travelled the furthest distance from the baseline, meaning it has the highest Rf value.";
+                feedback.className = "text-xs p-2 rounded-lg bg-emerald-900/40 text-emerald-400";
+            } else {
+                document.getElementById('btn-t3-bottom').classList.replace('bg-slate-700', 'bg-indigo-600');
+                feedback.innerHTML = "<strong>Not quite.</strong> The Rf value measures distance relative to the solvent. The spot furthest from the baseline has the higher value.";
+                feedback.className = "text-xs p-2 rounded-lg bg-rose-900/40 text-rose-400";
+            }
+        }
+
+        function checkT3Q2() {
+            const val = parseFloat(document.getElementById('input-t3-rf').value);
+            const feedback = document.getElementById('feedback-t3-q2');
+            feedback.classList.remove('hidden');
+
+            if (val === 0.25) {
+                feedback.innerHTML = "<strong>Correct!</strong> 4cm / 16cm = 0.25. (Remember: Rf has no units).";
+                feedback.className = "text-xs p-2 rounded-lg bg-emerald-900/40 text-emerald-400";
+            } else {
+                feedback.innerHTML = "<strong>Incorrect.</strong> Divide the distance travelled by the spot (4) by the solvent front distance (16).";
+                feedback.className = "text-xs p-2 rounded-lg bg-rose-900/40 text-rose-400";
+            }
+        }
+
+        function selectT3Q3(person) {
+            const feedback = document.getElementById('feedback-t3-q3');
+            const btns = document.querySelectorAll('.t3-q3-btn');
+            btns.forEach(b => b.classList.replace('bg-indigo-600', 'bg-slate-700'));
+            const matchMarker = document.getElementById('match-marker');
+            
+            feedback.classList.remove('hidden');
+            if (person === 'B') {
+                document.getElementById('btn-t3-b').classList.replace('bg-slate-700', 'bg-indigo-600');
+                feedback.innerHTML = "<strong>Guilty!</strong> Suspect B is the match. Their chromatogram shows the same components at the exact same heights as the evidence.";
+                feedback.className = "text-xs p-2 rounded-lg bg-emerald-900/40 text-emerald-400";
+                matchMarker.classList.remove('hidden');
+            } else {
+                document.getElementById('btn-t3-' + person.toLowerCase()).classList.replace('bg-slate-700', 'bg-indigo-600');
+                feedback.innerHTML = "<strong>No match.</strong> Look closely at the number of spots and their heights. Suspect " + person + " has different solubility patterns.";
+                feedback.className = "text-xs p-2 rounded-lg bg-rose-900/40 text-rose-400";
+                matchMarker.classList.add('hidden');
+            }
+        }
+
+        function checkT3Q4() {
+            const val = document.getElementById('input-t3-reason').value.toLowerCase();
+            const feedback = document.getElementById('feedback-t3-q4');
+            feedback.classList.remove('hidden');
+
+            if (val.includes('match') || (val.includes('same') && (val.includes('pattern') || val.includes('height') || val.includes('rf')))) {
+                feedback.innerHTML = "<strong>Well explained!</strong> Correct, the suspect's chromatogram is a perfect match to the splatter sample in terms of both component quantity and height (Rf values).";
+                feedback.className = "text-xs p-2 rounded-lg bg-emerald-900/40 text-emerald-400";
+            } else {
+                feedback.innerHTML = "<strong>Hint:</strong> Think about the pattern and heights of the spots. How do they compare to the blood splatter sample?";
+                feedback.className = "text-xs p-2 rounded-lg bg-rose-900/40 text-rose-400";
+            }
+        }
+
+        function toggleAnswer(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        window.onload = () => {
+            runCalculator(); 
+        };
+    </script>
+</body>
+</html>
